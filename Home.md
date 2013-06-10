@@ -10,6 +10,6 @@ This serves as the main body of knowledge for the Sensei education plugin for Wo
 If you need to chat to a project member, here is a brief overview of who is who:
 * Jeff P. - project dev lead, release management
 * Hugh L. - project dev lead
-* Cobus B. - UI consultant
+* Cobus B. - UI/UX consultant
 * Gerhard P. - WooCommerce consultant, contributing dev
 * Matty C. - project coordinator
