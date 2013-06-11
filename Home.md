@@ -6,6 +6,7 @@ This serves as the main body of knowledge for the Sensei education plugin for Wo
 * If you need **product information or FAQ**, refer to this page: [Sensei Product Page](http://woothemes.com/products/sensei)
 * If you need the **main Sensei documentation,** refer to this page: [Sensei Docs](http://docs.woothemes.com/document/sensei)
 * If you need the **Sensei Theming documentation**, refer to this page: [Sensei Theming Docs](http://docs.woothemes.com/document/sensei-theming/)
+* If you have **ideas or suggestions** for core and extensions and wanna throw it out there, use this wiki page: [Sensei Ideas Wiki](https://github.com/woothemes/sensei/wiki/Ideas-&-Suggestions)
 
 If you need to chat to a project member, here is a brief overview of who is who:
 * Jeff P. - project dev lead, release management
