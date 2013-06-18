@@ -2,6 +2,7 @@ Welcome to the Sensei wiki!
 
 This serves as the main body of knowledge for the Sensei education plugin for WordPress.
 
+* If you are looking for the **extensions repo**, refer to this page: [Sensei Extensions](https://github.com/woothemes/sensei-extensions)
 * If you are confused about **workflow**, refer to this page: [WooThemes Workflow](https://github.com/woothemes/woothemes_site/wiki)
 * If you need **product information or FAQ**, refer to this page: [Sensei Product Page](http://woothemes.com/products/sensei)
 * If you need the **main Sensei documentation,** refer to this page: [Sensei Docs](http://docs.woothemes.com/document/sensei)
