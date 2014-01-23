@@ -1,3 +1,5 @@
+The focus of v1.5 will be improvements to quiz management and the grading dashboard.
+
 ## Main Features
 
 * [#77](https://github.com/woothemes/sensei/issues/77) - Big improvements to Grading page so admin can easily see which quizzes need grading
