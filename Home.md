@@ -1,4 +1,4 @@
-Howdy! The Sensei Wiki is where we place our **developer focused documentation** for the **core Sensei project**. See the links on the right side of the page to navigate!
+Howdy! The Sensei LMS Wiki is where we place our **developer focused documentation** for the **core Sensei LMS project**. See the links on the right side of the page to navigate!
 
 You may also be interested in referencing the following resources:
 
