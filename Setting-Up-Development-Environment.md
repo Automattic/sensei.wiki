@@ -57,7 +57,7 @@ In your terminal:
 To install Sensei LMS dependencies (this includes some functionality that installs git pre-commit hooks for code style checks and Grunt that is used to generated minified versions of the SCSS and JS files):
 
 ```
-$ cd ~/vagrant-local/www/wordpress-one/public_html/wp-content/plugins/sensei
+$ cd ~/vagrant-local/www/wordpress-one/public_html/wp-content/plugins/sensei-lms
 $ npm install
 $ composer install
 ```
