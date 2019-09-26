@@ -1,0 +1,1 @@
+[Sensei LMS](https://wordpress.org/plugins/sensei-lms/) is an open source job board plugin built for [WordPress](https://wordpress.org/) and lovingly crafted by [Automattic](https://automattic.com/) and the Sensei LMS community ❤
