@@ -1,6 +1,6 @@
 The following is the schema used for importing questions in Sensei LMS 3.3+. Note that not all columns are applicable for all question types.
 
-Please visit [our documentation](https://senseilms.com/documentation/import/) to learn more about how to use it.
+Please visit [our documentation](https://senseilms.com/documentation/import/) to learn more.
 
 | CSV Column Name |  Example | Notes |
 |---|---|---|
