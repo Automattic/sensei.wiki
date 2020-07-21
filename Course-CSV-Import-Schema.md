@@ -1,4 +1,3 @@
-
 The following is the schema used for importing courses in Sensei LMS 3.3+. Please visit [our documentation](https://senseilms.com/documentation/import/) to learn more about how to use it.
 
 | CSV Column Name |  Example | Notes |
