@@ -20,6 +20,7 @@ Before starting, make sure you have the following software installed and working
 1. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) to clone the Sensei LMS repository (or your fork of the Sensei LMS repository).
 2. [NPM](https://www.npmjs.com/get-npm) to install Node packages used to build assets and other tasks.
 3. [Composer](https://getcomposer.org/download/) to install PHP packages required by Sensei LMS such as the `sensei-rest-api` and the `jetpack-autoloader`. It's also necessary to use the PHP CodeSniffer that ensures your code follows code standards.
+4. [WP-CLI](https://wp-cli.org/) for updating i18n pot files.
 
 ## Configure a local WordPress instance
 
@@ -65,13 +66,13 @@ $ composer install
 To generate JS and CSS assets run the following command from the Sensei LMS root directory:
 
 ```
-npm run build
+npm run build:assets
 ```
 
 To automatically rebuild the assets whenever a JS or SCSS file is modified run:
 
 ```
-npm run build-watch
+npm run start
 ```
 
 ## IDE integrations
