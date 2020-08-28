@@ -4,7 +4,7 @@ Please visit the [importer documentation](https://senseilms.com/lesson/import) t
 
 | CSV Column Name |  Example | Notes |
 |---|---|---|
-| `ID` | `100` | Optional. Unique identifier used to associate questions with lessons. |
+| `Id` | `100` | Optional. Unique identifier used to associate questions with lessons. |
 | `Question` | `My Question` | Required. |
 | `Slug` | `my-question` | Optional. Overwrites content with this slug if it already exists. |
 | `Description` | `This is the question description.` | Optional. |
