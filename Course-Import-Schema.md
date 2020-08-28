@@ -18,4 +18,4 @@ Please visit the [importer documentation](https://senseilms.com/lesson/import) t
 | `Categories` | `Category 1, Category 1 > Category 2` | Optional. Comma-separated list of course categories. `>` indicates hierarchy. Categories are created if they don’t already exist. |
 | `Image` | `http://example.com/image.jpg` OR `image.jpg` | Optional. Images need to be pre-uploaded or available online in order to import them. Alternatively, the filename can be used if the image already exists in the media library. |
 | `Video` | `<iframe width="560" height="315" src="https://www.youtube.com/embed/abc123" frameborder="0" allowfullscreen></iframe>` | Optional. Course video embed code. |
-| `Notifications` | `1` | Optional. `0` (default) or `1`. |
+| `Disable Notifications` | `1` | Optional. `0` (default) or `1`. |
