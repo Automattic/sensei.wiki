@@ -4,7 +4,7 @@ Please visit the [importer documentation](https://senseilms.com/lesson/import) t
 
 | CSV Column Name |  Example | Notes |
 |---|---|---|
-| `ID` | `100` | Optional. Unique identifier used to identify lesson prerequisites. |
+| `Id` | `100` | Optional. Unique identifier used to identify lesson prerequisites. |
 | `Lesson` | `My Lesson Name` | Required. |
 | `Slug` | `my-lesson-name` | Optional. Overwrites content with this slug if it already exists. Note that a lesson that has never been published will not be overwritten; a new lesson with the same name will be created instead. |
 | `Description` | `This is the lesson description.` | Optional. HTML and block markup are supported. |
