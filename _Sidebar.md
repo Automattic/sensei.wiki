@@ -8,4 +8,4 @@
 ### Developer Docs	
  [Our Git Flow and PR Review](Our-Git-Flow-and-PR-Review)	
 
- [Setting Up a Development Environment](Setting-Up-Development-Environment)
+ [Setting Up Your Development Environment](Setting-Up-Your-Development-Environment)
