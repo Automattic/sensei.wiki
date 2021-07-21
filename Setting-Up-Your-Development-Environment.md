@@ -41,7 +41,7 @@ In your terminal:
 
 1. Go to the WordPress plugins directory:
     ```
-    $ cd ~/vagrant-local/www/wordpress-one/public_html/wp-content/plugins/
+    $ cd ~/vvv-local/www/wordpress-one/public_html/wp-content/plugins/
     ```
 2. Clone the repository:
     * If cloning Sensei LMS repository:
@@ -58,7 +58,7 @@ In your terminal:
 To install Sensei LMS dependencies (this includes some functionality that installs git pre-commit hooks for code style checks and Grunt that is used to generated minified versions of the SCSS and JS files):
 
 ```
-$ cd ~/vagrant-local/www/wordpress-one/public_html/wp-content/plugins/sensei-lms
+$ cd ~/vvv-local/www/wordpress-one/public_html/wp-content/plugins/sensei
 $ npm install
 $ composer install
 ```
