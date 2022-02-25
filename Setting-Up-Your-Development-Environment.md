@@ -18,7 +18,7 @@ This page will guide you through the process of setting up Sensei LMS developmen
 Before starting, make sure you have the following software installed and working on your machine:
 
 1. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) to clone the Sensei LMS repository (or your fork of the Sensei LMS repository).
-1. [Node.js](https://nodejs.org/en/download/) (version <= 14) and [NPM](https://www.npmjs.com/get-npm) to install Node packages used to build assets and other tasks.
+1. [Node.js](https://nodejs.org/en/download/) (version == 16) and [NPM](https://www.npmjs.com/get-npm) to install Node packages used to build assets and other tasks.
 1. [Composer](https://getcomposer.org/download/) to install PHP packages required by Sensei LMS such as the `sensei-rest-api` and the `jetpack-autoloader`. It's also necessary to use the PHP CodeSniffer that ensures your code follows code standards.
 1. [WP-CLI](https://wp-cli.org/) for updating i18n pot files.
 
