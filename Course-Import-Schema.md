@@ -1,6 +1,6 @@
 The following is the schema used for importing courses in Sensei LMS 3.3+.
 
-Please visit the [importer documentation](https://senseilms.com/lesson/import) to learn more.
+Please visit the [importer documentation](https://senseilms.com/documentation/import/) to learn more.
 
 | CSV Column Name |  Example | Notes |
 |---|---|---|
