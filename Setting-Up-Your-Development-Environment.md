@@ -5,10 +5,10 @@ This page will guide you through the process of setting up Sensei LMS developmen
 ## Table of Contents
 
 - [Pre-requisites](#pre-requisites)
-- [Configure a local WordPress instance](#configure-a-local-wordpress-instance)
-- [Clone Sensei LMS repository](#clone-sensei-lms-repository)
-- [Install dependencies and generate assets](#install-dependencies-and-generate-assets)
-- [IDE integrations](#ide-integrations)
+- [Quick Start](#quick-start)
+- [Development Workflow](#development-workflow)
+- [IDE Configuration](#ide-configuration)
+- [Troubleshooting](#troubleshooting)
 - [Additional resources](#additional-resources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
