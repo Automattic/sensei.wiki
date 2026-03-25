@@ -18,74 +18,187 @@ This page will guide you through the process of setting up Sensei LMS developmen
 Before starting, make sure you have the following software installed and working on your machine:
 
 1. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) to clone the Sensei LMS repository (or your fork of the Sensei LMS repository).
-1. [Node.js](https://nodejs.org/en/download/) (version == 16) and [NPM](https://www.npmjs.com/get-npm) to install Node packages used to build assets and other tasks.
+1. [Node.js](https://nodejs.org/en/download/) (version >= 22) and [NPM](https://www.npmjs.com/get-npm) to install Node packages used to build assets and other tasks.
+  - If using nvm: `nvm install 22 && nvm use 22`
 1. [Composer](https://getcomposer.org/download/) to install PHP packages required by Sensei LMS such as the `sensei-rest-api` and the `jetpack-autoloader`. It's also necessary to use the PHP CodeSniffer that ensures your code follows code standards.
 1. [WP-CLI](https://wp-cli.org/) for updating i18n pot files.
 
-## Configure a local WordPress instance
+## Quick Start
 
-For this guide we will use [VVV](https://github.com/Varying-Vagrant-Vagrants/VVV), which is a local WordPress development environment built using Vagrant and VirtualBox, to run a local WordPress instance and install Sensei LMS on top of it. But it is worth noting that it is possible to set up a Sensei LMS development environment using several other stacks (docker, LAMP, etc). If you opt to use a solution other than VVV, you can skip to the next section. Keep in mind that you might need to make some small adjustments to the steps in the rest of this guide.
+### Clone the Repository
+Clone Sensei into a local directory:
 
-To configure our local WordPress instance, you will need to:
-
-1. Install [VirtualBox](https://www.virtualbox.org/)
-2. Install [vagrant](https://www.vagrantup.com/)
-3. Install and provision [VVV](https://varyingvagrantvagrants.org/docs/en-US/installation/)
-4. If everything worked as expected, you should have a WordPress installation running on the following URL: https://one.wordpress.test. This is the WP site that we will use to install Sensei LMS.
-
-## Clone Sensei LMS repository
-
-To install Sensei LMS on your WordPress installation, you need to decide whether you will clone the Sensei LMS repository directly or your Sensei LMS fork. If you plan to contribute to Sensei LMS code base, it is recommended that you clone your fork. If needed, see [this GitHub document on how to create a fork](https://help.github.com/en/articles/fork-a-repo).
-
-In your terminal:
-
-1. Go to the WordPress plugins directory:
-    ```
-    $ cd ~/vvv-local/www/wordpress-one/public_html/wp-content/plugins/
-    ```
-2. Clone the repository:
-    * If cloning Sensei LMS repository:
-    ```
-    $ git clone git@github.com:Automattic/sensei.git
-    ```
-    * If cloning your own fork replace `USER_NAME` with your GitHub username:
-    ```
-    $ git clone git@github.com:USER_NAME/sensei.git
-    ```
-
-## Install dependencies and generate assets
-
-To install Sensei LMS dependencies (this includes some functionality that installs git pre-commit hooks for code style checks and Grunt that is used to generated minified versions of the SCSS and JS files):
-
-```
-$ cd ~/vvv-local/www/wordpress-one/public_html/wp-content/plugins/sensei
-$ npm install
-$ composer install
+```bash
+git clone https://github.com/Automattic/sensei.git
+cd sensei
 ```
 
-To generate JS and CSS assets run the following command from the Sensei LMS root directory:
+Or clone your fork:
 
-```
-npm run build:assets
-```
-
-To automatically rebuild the assets whenever a JS or SCSS file is modified run:
-
-```
-npm run start
+```bash
+git clone https://github.com/YOUR-USERNAME/sensei.git
+cd sensei
 ```
 
-## IDE integrations
+### Install Dependencies
 
-Sensei LMS core has linting rules in place via pre-commit hooks to ensure code standards are used. Ensure you have installed NPM and Composer packages, so these are set up!
+`make install`
 
-While developing, we recommend adding support to your editor for the following (most IDEs have plugins for this):
+This installs all NPM dependencies required for development.
 
-- phpcs
-    * [VS Studio Code extension](https://marketplace.visualstudio.com/items?itemName=ikappas.phpcs)
-- eslint
-- editorconfig
-    * [VS Studio Code extension](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
+### Start the WordPress Environment
+
+`make up`
+
+This starts a Docker-based WordPress instance with Sensei installed. The site will be available at:
+  - URL: http://localhost:8888
+  - Admin username: admin
+  - Admin password: password
+
+### Install PHP Dependencies
+
+`make install-php`
+
+This runs composer install inside the WordPress container to install PHP dependencies.
+
+### Build Assets
+
+For development with live rebuilding:
+
+`npm run start`
+
+This watches source files and rebuilds JavaScript/CSS automatically when you make changes.
+
+For a one-time production build:
+
+`npm run build:assets`
+
+### Available Make Commands
+
+Run `make help` to see all available commands:
+
+  | Command           | Description                                           |
+  |-------------------|-------------------------------------------------------|
+  | make install      | Install NPM dependencies (requires Node 22+)          |
+  | make install-php  | Install PHP dependencies via composer                 |
+  | make up           | Start the WordPress development environment           |
+  | make down         | Stop the WordPress environment                        |
+  | make destroy      | Remove all containers and data                        |
+  | make shell        | Open a bash shell in the WordPress container          |
+  | make wp CMD="..." | Run WP-CLI commands (e.g., make wp CMD="plugin list") |
+  | make test-php     | Run PHPUnit tests                                     |
+  | make lint         | Run PHP CodeSniffer                                   |
+  | make build        | Build a plugin zip file                               |
+  | make logs         | View WordPress environment logs                       |
+
+### Testing with Different WordPress or PHP Versions
+
+You can test Sensei with specific WordPress or PHP versions:
+
+#### Test with WordPress 6.8
+`make up WP=6.8`
+
+#### Test with PHP 8.3
+`make up PHP=8.3`
+
+#### Test with both
+`make up WP=6.8 PHP=8.3`
+
+#### Test with nightly WordPress build
+`make up WP=nightly`
+
+#### Test with beta/RC versions
+```bash
+make up WP=7.0-beta1
+make up WP=6.9-RC1
+```
+
+## Development Workflow
+
+### Making Changes
+
+1. Create a new branch: git checkout -b your-feature-branch
+2. Make your changes to the code
+3. If you modified JavaScript or SCSS files, ensure `npm run start` is running
+4. Test your changes at http://localhost:8888
+5. Run `npm run changelog` to create a changelog entry for user-facing changes
+
+### Running Tests
+
+#### Run PHP unit tests
+`make test-php`
+
+#### Run PHP linting
+`make lint`
+
+#### Run JavaScript linting
+`npm run lint:js`
+
+### Plugin Check
+
+Consider installing the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin. It helps ensure Sensei meets WordPress.org plugin repository requirements. It runs automated checks for common issues including security, performance, and coding standards violations.
+
+#### Installation:
+
+`make wp CMD="plugin install plugin-check --activate"`
+
+#### Running checks:
+
+From the WordPress admin at http://localhost:8888/wp-admin, navigate to Tools → Plugin Check, select "Sensei LMS" from the dropdown, and click "Check it!".
+
+Running these checks before submitting a pull request can catch issues early, especially if you've added new features or modified plugin metadata.
+
+### Accessing the Database
+
+To access the WordPress container's MySQL database:
+
+```bash
+make shell
+wp db cli
+```
+
+Or use a database client with these credentials:
+ - Host: localhost
+ - Port: 3306 (mapped from container)
+ - Database: wordpress
+ - Username: root
+ - Password: password
+
+## IDE Configuration
+
+### Pre-commit Hooks
+
+Sensei uses pre-commit hooks to enforce code standards. These are installed automatically when you run `npm install`.
+
+### Recommended Editor Extensions
+
+  - PHP_CodeSniffer - For PHP code style checking
+  - ESLint - For JavaScript linting
+  - EditorConfig - For consistent formatting across editors
+
+## Troubleshooting
+
+### Environment won't start
+
+If `make up` fails:
+
+1. Ensure Docker is running
+2. Check if ports 8888 or 3306 are already in use
+3. Try `make destroy` then `make up` again
+
+### Assets not building
+
+If asset compilation fails:
+
+  1. Verify Node.js version: node --version (should be 22+)
+  2. Remove node_modules and reinstall: rm -rf node_modules && make install
+  3. Check for errors in npm run start output
+
+### PHP dependencies missing
+
+If you see PHP autoloader errors:
+
+`make install-php`
 
 ## Additional resources
 
